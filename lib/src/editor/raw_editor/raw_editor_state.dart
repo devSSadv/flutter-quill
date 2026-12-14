@@ -711,6 +711,15 @@ class QuillRawEditorState extends EditorState
     Line line,
     DefaultStyles? defaultStyles,
   ) {
+    final spacing = _getDefaultVerticalSpacingForLine(line, defaultStyles);
+    final builder = widget.config.verticalSpacingBuilder;
+    return builder == null ? spacing : builder(line, spacing);
+  }
+
+  VerticalSpacing _getDefaultVerticalSpacingForLine(
+    Line line,
+    DefaultStyles? defaultStyles,
+  ) {
     final attrs = line.style.attributes;
     if (attrs.containsKey(Attribute.header.key)) {
       int level;
@@ -758,6 +767,13 @@ class QuillRawEditorState extends EditorState
   }
 
   VerticalSpacing _getVerticalSpacingForBlock(
+      Block node, DefaultStyles? defaultStyles) {
+    final spacing = _getDefaultVerticalSpacingForBlock(node, defaultStyles);
+    final builder = widget.config.verticalSpacingBuilder;
+    return builder == null ? spacing : builder(node, spacing);
+  }
+
+  VerticalSpacing _getDefaultVerticalSpacingForBlock(
       Block node, DefaultStyles? defaultStyles) {
     final attrs = node.style.attributes;
     if (attrs.containsKey(Attribute.blockQuote.key)) {

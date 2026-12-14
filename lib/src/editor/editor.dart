@@ -300,6 +300,7 @@ class QuillEditorState extends State<QuillEditor>
         maxHeight: config.maxHeight,
         maxContentWidth: config.maxContentWidth,
         customStyles: config.customStyles,
+        verticalSpacingBuilder: config.verticalSpacingBuilder,
         expands: config.expands,
         autoFocus: config.autoFocus,
         selectionColor: selectionColor,

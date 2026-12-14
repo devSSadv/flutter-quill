@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 
+import '../../../common/structs/vertical_spacing.dart';
 import '../../../document/nodes/node.dart';
 import '../../../editor/embed/embed_editor_builder.dart';
 import '../../../editor/raw_editor/raw_editor.dart';
@@ -47,6 +48,7 @@ class QuillRawEditorConfig {
     this.minHeight,
     this.maxContentWidth,
     this.customStyles,
+    this.verticalSpacingBuilder,
     this.customShortcuts,
     this.customActions,
     this.expands = false,
@@ -283,6 +285,10 @@ class QuillRawEditorConfig {
 
   /// Allows to override [DefaultStyles].
   final DefaultStyles? customStyles;
+
+  /// See [QuillEditorConfig.verticalSpacingBuilder].
+  final VerticalSpacing Function(Node node, VerticalSpacing defaultSpacing)?
+      verticalSpacingBuilder;
 
   /// Whether this widget's height will be sized to fill its parent.
   ///

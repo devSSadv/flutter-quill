@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart' show experimental;
 
+import '../../common/structs/vertical_spacing.dart';
 import '../../document/nodes/node.dart';
 import '../../toolbar/theme/quill_dialog_theme.dart';
 import '../embed/embed_editor_builder.dart';
@@ -47,6 +48,7 @@ class QuillEditorConfig {
     this.maxHeight,
     this.maxContentWidth,
     this.customStyles,
+    this.verticalSpacingBuilder,
     this.textCapitalization = TextCapitalization.sentences,
     this.keyboardAppearance,
     this.scrollPhysics,
@@ -291,6 +293,19 @@ class QuillEditorConfig {
   /// Allows to override [DefaultStyles].
   final DefaultStyles? customStyles;
 
+  /// Optional override of the per-node-type vertical spacing normally
+  /// looked up from [customStyles] (or the editor's default styles) by
+  /// node type (heading level, quote, code block, etc). Called for every
+  /// [Line] and [Block] node with the spacing that lookup produced;
+  /// return it unchanged to keep today's behavior for that node, or a
+  /// different [VerticalSpacing] to override it for that specific node
+  /// (for example, using [Node.documentOffset] to identify it).
+  ///
+  /// Left `null` (the default), spacing is exactly as before this field
+  /// existed.
+  final VerticalSpacing Function(Node node, VerticalSpacing defaultSpacing)?
+      verticalSpacingBuilder;
+
   /// Whether this editor's height will be sized to fill its parent.
   ///
   /// This only has effect if [scrollable] is set to `true`.
@@ -498,6 +513,8 @@ class QuillEditorConfig {
     double? maxHeight,
     double? maxContentWidth,
     DefaultStyles? customStyles,
+    VerticalSpacing Function(Node node, VerticalSpacing defaultSpacing)?
+        verticalSpacingBuilder,
     bool? expands,
     TextCapitalization? textCapitalization,
     Brightness? keyboardAppearance,
@@ -561,6 +578,8 @@ class QuillEditorConfig {
       maxHeight: maxHeight ?? this.maxHeight,
       maxContentWidth: maxContentWidth ?? this.maxContentWidth,
       customStyles: customStyles ?? this.customStyles,
+      verticalSpacingBuilder:
+          verticalSpacingBuilder ?? this.verticalSpacingBuilder,
       expands: expands ?? this.expands,
       textCapitalization: textCapitalization ?? this.textCapitalization,
       keyboardAppearance: keyboardAppearance ?? this.keyboardAppearance,
