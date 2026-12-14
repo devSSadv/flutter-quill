@@ -9,6 +9,7 @@ import '../../../delta/delta_diff.dart';
 import '../../../document/attribute.dart';
 import '../../../document/nodes/block.dart';
 import '../../../document/nodes/line.dart';
+import '../../../document/nodes/node.dart';
 import '../../../editor_toolbar_shared/color.dart';
 import '../../editor.dart';
 import '../../embed/embed_editor_builder.dart';
@@ -84,6 +85,7 @@ class EditableTextBlock extends StatelessWidget {
     this.customStyleBuilder,
     this.customLinkPrefixes = const <String>[],
     this.customLeadingBlockBuilder,
+    this.verticalSpacingBuilder,
     super.key,
   });
 
@@ -114,6 +116,13 @@ class EditableTextBlock extends StatelessWidget {
   final bool? checkBoxReadOnly;
   final List<String> customLinkPrefixes;
   final TextRange composingRange;
+
+  /// See [QuillEditorConfig.verticalSpacingBuilder] — same optional
+  /// override, here consulted per child [Line] of this block (a list
+  /// item, a line inside a citation), not just once for the block as a
+  /// whole. Left `null`, spacing is exactly as before this field existed.
+  final VerticalSpacing Function(Node node, VerticalSpacing defaultSpacing)?
+      verticalSpacingBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +209,7 @@ class EditableTextBlock extends StatelessWidget {
             composingRange: composingRange,
           ),
           indentWidthBuilder(block, context, count, numberPointWidthBuilder),
-          _getSpacingForLine(line, index, count, defaultStyles),
+          _getVerticalSpacingForLine(line, index, count, defaultStyles),
           textDirection,
           textSelection,
           color,
@@ -346,6 +355,17 @@ class EditableTextBlock extends StatelessWidget {
       return codeBlockLineNumberLeading(leadingConfig);
     }
     return null;
+  }
+
+  VerticalSpacing _getVerticalSpacingForLine(
+    Line node,
+    int index,
+    int count,
+    DefaultStyles? defaultStyles,
+  ) {
+    final spacing = _getSpacingForLine(node, index, count, defaultStyles);
+    final builder = verticalSpacingBuilder;
+    return builder == null ? spacing : builder(node, spacing);
   }
 
   VerticalSpacing _getSpacingForLine(

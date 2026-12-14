@@ -599,6 +599,7 @@ class QuillRawEditorState extends EditorState
           scrollBottomInset: widget.config.scrollBottomInset,
           horizontalSpacing: _getHorizontalSpacingForBlock(node, _styles),
           verticalSpacing: _getVerticalSpacingForBlock(node, _styles),
+          verticalSpacingBuilder: widget.config.verticalSpacingBuilder,
           textSelection: controller.selection,
           color: widget.config.selectionColor,
           styles: _styles,
